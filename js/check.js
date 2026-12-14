@@ -13,6 +13,7 @@
   var TOTAL = 8;
 
   var st = load() || { step: 0, a: {} };
+  if (st.step === 9) st = { step: 0, a: {} };
   var lastFocus = null, pushed = false;
 
   // ---------- справочники ----------
@@ -40,7 +41,11 @@
   function other() { return st.a.who && st.a.who !== 'self'; }
   function t(self, oth) { return other() ? oth : self; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  // имя, телефон и город в браузере не храним: на общем компьютере их увидел бы другой человек
+  var PRIVATE = ['name', 'num', 'cc', 'city', 'phone', 'consent'];
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(st, function (k, v) { return PRIVATE.indexOf(k) < 0 ? v : undefined; })); } catch (e) {}
+  }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
 
   // ---------- шаги ----------
@@ -166,7 +171,7 @@
         '<div class="field"><label for="fName">' + t('Как тебя зовут', 'Ваше имя') + '</label><input id="fName" name="name" autocomplete="given-name" required maxlength="60" value="' + esc(a.name || '') + '"></div>' +
         '<div class="field"><label for="fPhone">Номер WhatsApp или Telegram</label><div class="phone"><select id="fCode" aria-label="Код страны">' +
         CODES.map(function (c) { return '<option value="' + c[0] + '"' + ((a.cc || '+7') === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') +
-        '</select><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" value="' + esc(a.num || '') + '"></div></div>' +
+        '</select><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="30" value="' + esc(a.num || '') + '"></div></div>' +
         '<div class="field"><label for="fCity">Город (необязательно)</label><input id="fCity" name="city" autocomplete="address-level2" maxlength="60" value="' + esc(a.city || '') + '"></div>' +
         '<div class="hp" aria-hidden="true"><label>Сайт<input id="fSite" tabindex="-1" autocomplete="off"></label></div>' +
         '<label class="consent"><input type="checkbox" id="fConsent"' + (a.consent ? ' checked' : '') + '><span>Согласен(на) на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике</a></span></label>' +
@@ -245,14 +250,14 @@
     var name = document.getElementById('fName'), num = document.getElementById('fPhone'), cc = document.getElementById('fCode'),
         city = document.getElementById('fCity'), consent = document.getElementById('fConsent'), err = document.getElementById('fErr'),
         hp = document.getElementById('fSite'), btn = document.getElementById('sendBtn');
-    var digits = num.value.replace(/\D/g, '');
+    var full = phone(cc.value, num.value), digits = full.digits;
     name.removeAttribute('aria-invalid'); num.removeAttribute('aria-invalid');
     if (name.value.trim().length < 2) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Напиши имя'; name.focus(); return; }
     if (digits.length < 6 || digits.length > 15) { num.setAttribute('aria-invalid', 'true'); err.textContent = 'Проверь номер телефона'; num.focus(); return; }
     if (!consent.checked) { err.textContent = 'Нужно согласие на обработку данных'; consent.focus(); return; }
     err.textContent = '';
     st.a.name = name.value.trim(); st.a.num = num.value.trim(); st.a.cc = cc.value; st.a.city = city.value.trim(); st.a.consent = true;
-    st.a.phone = (cc.value === 'other' ? '+' : cc.value + ' ') + digits;
+    st.a.phone = full.text;
     save();
     if (hp.value) { go(9); return; } // бот — молча «отправляем»
 
@@ -281,6 +286,22 @@
     fetch(S.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), keepalive: true })
       .then(function () { if (!finished) { finished = true; clearTimeout(timer); cb(true); } })
       .catch(function () { if (!finished) { finished = true; clearTimeout(timer); cb(false); } });
+  }
+
+  // Номер пишут по-разному: пробелы, скобки, дефисы, «8» вместо «+7», код страны второй раз
+  function phone(cc, raw) {
+    var d = raw.replace(/\D/g, ''), code = cc === 'other' ? '' : cc.slice(1);
+    var intl = /^\s*(\+|00)/.test(raw);
+    if (intl) {
+      d = d.replace(/^00/, '');
+      return { digits: d, text: '+' + d }; // человек сам написал код страны
+    }
+    if (code === '7' && d.length === 11 && /^[78]/.test(d)) d = d.slice(1);
+    else if (code && code !== '7') {
+      if (d.indexOf(code) === 0 && d.length >= code.length + 9) d = d.slice(code.length);
+      d = d.replace(/^0/, '');
+    }
+    return { digits: d, text: (code ? '+' + code + ' ' : '+') + d };
   }
 
   // ---------- открыть / закрыть ----------
