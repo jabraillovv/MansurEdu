@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Türkiye Bursları — учёба в Турции за счёт государства · @mancuredu</title>
+<meta name="description" content="Стипендия Türkiye Bursları: что покрывает, кто может подать, сроки 2027. Проверь за минуту, подходишь ли ты, и получи сопровождение подачи от стипендиата.">
+<meta name="theme-color" content="#0E141F">
+<meta property="og:title" content="Учёба в Турции за счёт государства">
+<meta property="og:description" content="Türkiye Bursları: проверь за минуту, подходишь ли ты. Сопровождение подачи от стипендиата.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mansuredu.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@700&family=Montserrat:wght@900&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* интро: один раз за визит; не показываем по ссылке на раздел и при «уменьшить движение» */
+(function () {
+  var force = /[?&]intro=1/.test(location.search), seen = false;
+  try { seen = sessionStorage.getItem('tb_intro') === '1'; } catch (e) {}
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (force || (!seen && !calm && !location.hash)) document.documentElement.classList.add('intro-on');
+})();
+</script>
+</head>
+<body>
+
+<div class="intro ink" id="intro" role="dialog" aria-label="Интро">
+  <div class="glow"></div>
+  <div class="in-top hud"><span>@MANCUREDU</span><span>TÜRKİYE BURSLARI</span></div>
+
+  <div class="in-gate">
+    <p class="hud eyebrow">Интро · 13 секунд</p>
+    <p class="in-title">Включи <em class="it">звук</em></p>
+    <div class="in-btns">
+      <button class="pill" type="button" id="inSound">Со звуком</button>
+      <button class="pill pill-o" type="button" id="inMute">Без звука</button>
+    </div>
+  </div>
+
+  <div class="in-stage" aria-hidden="true">
+    <div class="in-sc"><p class="in-big"><span data-at="0.08" data-out="3.3">Думаешь,</span> <span data-at="1.16" data-out="3.3">это для</span> <em class="it" data-at="2.23" data-out="3.3">гениев?</em></p></div>
+    <div class="in-sc">
+      <p class="in-par" data-at="3.3" data-out="4.3">(я тоже так думал)</p>
+      <p class="in-num" data-at="3.37" data-out="4.3" id="inYear">2000</p>
+    </div>
+    <div class="in-sc">
+      <p class="in-mid" data-at="4.3" data-out="6.5">Подал за <b>15 минут</b></p>
+      <div class="clk" data-at="4.7" data-out="6.5"><i class="clk-h clk-m"></i><i class="clk-h clk-s"></i></div>
+      <p class="in-mid" data-at="5.4" data-out="6.5">до дедлайна</p>
+      <p class="in-par" data-at="5.97" data-out="6.5">(так делать не надо)</p>
+    </div>
+    <div class="in-sc"><p class="in-big"><span data-at="6.5" data-out="8.65">Сейчас —</span> <span data-at="6.91" data-out="8.65"><b>4 курс</b></span> <em class="it" data-at="7.57" data-out="8.65">в Турции</em></p></div>
+    <div class="in-sc">
+      <span class="in-c c1" data-at="8.65" data-out="10.79">Обучение.</span>
+      <span class="in-c c2" data-at="9.05" data-out="10.79">Жильё.</span>
+      <span class="in-c c3" data-at="9.45" data-out="10.79">Страховка.</span>
+      <span class="in-c c4" data-at="9.72" data-out="10.79">Стипендия.</span>
+      <p class="in-num" data-at="9.72" data-out="10.79"><span id="inSum">0</span> <small>TL</small></p>
+    </div>
+    <div class="in-sc"><p class="in-big in-last"><span data-at="10.79">Твоя</span> <span class="it" data-at="11.0">очередь.</span></p></div>
+    <canvas id="inDots"></canvas>
+  </div>
+
+  <button class="in-skip hud" type="button" id="inSkip">Пропустить →</button>
+</div>
+
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo hud" href="#top">@MANCUREDU</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#covers">Что даёт</a>
+      <a href="#dates">Сроки</a>
+      <a href="#story">Моя история</a>
+      <a href="#help">Сопровождение</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button class="pill pill-sm" data-open-check type="button">Проверить себя</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Первый экран -->
+<section class="scene ink hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="hud eyebrow">Türkiye Bursları · подача 2027</p>
+      <h1><span class="l">Учёба в Турции</span> за счёт <em class="it">государства</em></h1>
+      <p class="lead">Обучение, общежитие, страховка, год турецкого и стипендия каждый месяц. Я прошёл этот путь в 2022 году и помогаю подать заявку без ошибок.</p>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <span class="hud cd-label" id="cdLabel">Подача откроется через</span>
+        <span class="cd-num"><b id="cdDays">—</b> <span id="cdUnit">дней</span></span>
+        <span class="cd-note" id="cdNote">10 января – 20 февраля 2027</span>
+      </div>
+      <div class="actions">
+        <button class="pill" data-open-check type="button">Проверить, подхожу ли я</button>
+        <a class="pill pill-o" href="#covers">Как это работает</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <canvas class="ht" data-objects="cap,passport,tea,books,key,diploma" data-cycle></canvas>
+      <div class="hud stage-t"><span>@MANCUREDU</span><span class="ht-name">ШАПОЧКА</span></div>
+      <div class="hud stage-b"><span>Поступление · Турция</span><span class="ht-count">1 / 6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Цифры -->
+<section class="scene ink stats" aria-label="Программа в цифрах">
+  <div class="wrap stats-in">
+    <div><b class="num" data-count="125668">125 668</b><span>заявок в 2025 году</span></div>
+    <div><b class="num" data-count="171">171</b><span>страна подала заявки</span></div>
+    <div><b class="num" data-count="3">3</b><span>уровня: бакалавриат, магистратура, PhD</span></div>
+    <div><b class="num">0 ₽</b><span>оплата за учёбу</span></div>
+  </div>
+  <p class="wrap src">По данным YTB, организатора программы.</p>
+</section>
+
+<!-- 3. Что покрывает -->
+<section class="scene paper" id="covers">
+  <div class="wrap split">
+    <div>
+      <p class="hud eyebrow">Что покрывает стипендия</p>
+      <h2>Ты учишься — <span class="l">остальное оплачивает</span> <em class="it">Турция</em></h2>
+      <p class="lead">Полная стипендия — это не только деньги на руки. Университет и специальность тебе назначают, обучение оплачено, жильё и страховка тоже.</p>
+      <div class="seg" role="tablist" aria-label="Уровень обучения">
+        <button role="tab" aria-selected="true" data-level="b" type="button">Бакалавриат</button>
+        <button role="tab" aria-selected="false" data-level="m" type="button">Магистратура</button>
+        <button role="tab" aria-selected="false" data-level="p" type="button">PhD</button>
+      </div>
+      <p class="stipend"><b id="stipendSum">6 500</b><span>TL в месяц на руки</span></p>
+      <p class="note">Суммы на ноябрь 2026. Актуальная информация — на turkiyeburslari.gov.tr.</p>
+    </div>
+    <div class="ht-side">
+      <canvas class="ht" data-objects="coin" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="covers">
+      <li><b>Обучение</b><span>Оплата учёбы целиком, на весь срок программы.</span></li>
+      <li><b>Стипендия каждый месяц</b><span>На еду, транспорт и жизнь.</span></li>
+      <li><b>Общежитие</b><span>Раздельные общежития для юношей и девушек, с бесплатным двухразовым питанием.</span></li>
+      <li><b>Медицинская страховка</b><span>На всё время учёбы: доступная медицина и большие скидки на лекарства.</span></li>
+      <li><b>Год турецкого</b><span>Если нет сертификата C1 — бесплатная языковая школа в первый год.</span></li>
+      <li><b>Билеты</b><span>В Турцию в начале учёбы и домой после выпуска.</span></li>
+      <li><b>Вуз и специальность</b><span>Ты выбираешь программы, YTB распределяет в университет.</span></li>
+      <li><b>Культурные программы и обмен</b><span>Мероприятия для стипендиатов и доступ к программам обмена в Европу.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. Сроки -->
+<section class="scene ink" id="dates">
+  <div class="wrap">
+    <p class="hud eyebrow">Календарь цикла</p>
+    <h2>Подают <span class="l">один раз в год.</span> <em class="it">Окно — шесть недель</em></h2>
+    <p class="lead">От заявки до приезда в Турцию проходит около восьми месяцев. Пропустил февраль — ждёшь следующего года.</p>
+    <ol class="timeline" id="timeline">
+      <li data-from="2027-01-10" data-to="2027-02-20"><span class="hud">10 янв – 20 фев</span><b>Подача заявки</b><span>Онлайн в системе TBBS</span></li>
+      <li data-from="2027-03-01" data-to="2027-04-30"><span class="hud">Март – апрель</span><b>Оценка заявок</b><span>Проверка документов, экспертная оценка</span></li>
+      <li data-from="2027-04-01" data-to="2027-06-30"><span class="hud">Апрель – июнь</span><b>Тест и интервью</b><span>Тест для бакалавриата (30 вопросов за 60 минут) и собеседование</span></li>
+      <li data-from="2027-08-01" data-to="2027-08-31"><span class="hud">Начало августа</span><b>Результаты</b><span>Письмо в TBBS и на почту, затем виза</span></li>
+      <li data-from="2027-09-01" data-to="2027-09-30"><span class="hud">Сентябрь</span><b>Приезд в Турцию</b><span>Языковая школа или сразу учёба</span></li>
+    </ol>
+    <p class="note">Даты 2027 года — по стандартному календарю программы.</p>
+  </div>
+</section>
+
+<!-- 5. Кто может подать -->
+<section class="scene paper" id="who">
+  <div class="wrap">
+    <p class="hud eyebrow">Кто может подать</p>
+    <h2>Три условия, <span class="l">которые проверяют</span> <em class="it">первыми</em></h2>
+    <div class="levels">
+      <article>
+        <h3>Бакалавриат</h3>
+        <dl><dt>Возраст</dt><dd>младше 21 года</dd><dt>Оценки</dt><dd>от 70%</dd><dt>Медицина</dt><dd>от 90%</dd></dl>
+        <p>Можно подавать в 11 классе: главное — окончить школу до августа 2027 года.</p>
+      </article>
+      <article>
+        <h3>Магистратура</h3>
+        <dl><dt>Возраст</dt><dd>младше 30 лет</dd><dt>Оценки</dt><dd>от 75%</dd><dt>Медицина</dt><dd>не предусмотрена</dd></dl>
+        <p>Подают выпускники бакалавриата и те, кто закончит его до августа 2027 года.</p>
+      </article>
+      <article>
+        <h3>PhD</h3>
+        <dl><dt>Возраст</dt><dd>младше 35 лет</dd><dt>Оценки</dt><dd>от 75%</dd><dt>Ещё</dt><dd>тема исследования</dd></dl>
+        <p>Нужны предложение темы и образец научной работы.</p>
+      </article>
+    </div>
+    <div class="cta-row">
+      <button class="pill" data-open-check type="button">Проверить себя за минуту</button>
+      <span class="note">Не могут подать граждане Турции и те, кто уже учится в турецком вузе на том же уровне.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Мифы -->
+<section class="scene ink" id="myths">
+  <div class="wrap">
+    <p class="hud eyebrow">Мифы</p>
+    <h2>Что мешает <em class="it">подать</em></h2>
+    <div class="myths">
+      <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Это только для гениев»</span><span class="m-a">Я тоже так думал и гением себя не считаю. Смотрят на оценки, мотивацию, социальную активность и на то, насколько выбор программ сходится с твоими целями.</span></button>
+      <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Нужно знать турецкий»</span><span class="m-a">Не нужно. Если нет сертификата C1, первый год ты бесплатно учишь язык в языковой школе.</span></button>
+      <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Агент гарантирует место»</span><span class="m-a">Гарантий не даёт никто. Решение принимает только комиссия. Кто обещает «100% поступишь» за деньги — обманывает.</span></button>
+      <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Учиться в Турции дорого»</span><span class="m-a">Со стипендией за учёбу платить не нужно: обучение, общежитие и страховку покрывает программа, плюс ежемесячная стипендия на руки.</span></button>
+      <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Нет приглашения в мае — всё»</span><span class="m-a">Не всегда. Мне приглашения в мае не пришло, а в июне–июле позвали на дополнительный набор. Следи за почтой и кабинетом TBBS.</span></button>
+      <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Короткое интервью — провал»</span><span class="m-a">Обычно интервью идёт 15–30 минут. Моё длилось около пяти — и меня приняли.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Моя история -->
+<section class="scene paper" id="story">
+  <div class="wrap split split-rev">
+    <div class="video-slot" id="videoSlot">
+      <canvas class="ht" data-objects="tea" aria-hidden="true"></canvas>
+      <p class="hud">Видео скоро</p>
+    </div>
+    <div>
+      <p class="hud eyebrow">Моя история · 2022</p>
+      <h2>Я думал, это <em class="it">нереально</em></h2>
+      <ol class="story">
+        <li><span class="hud">Зима</span><p>Узнал о стипендии от одноклассников. Друг настоял: «Ты ничего не теряешь».</p></li>
+        <li><span class="hud">Последний день</span><p>Собрал документы в последний день, письмо дописал за 15 минут до закрытия. <span class="mk">Так делать не надо.</span></p></li>
+        <li><span class="hud">Май</span><p>Одноклассников позвали на интервью, меня — нет. Решил, что не прошёл, и готовился к ЕГЭ.</p></li>
+        <li><span class="hud">Июнь – июль</span><p>Приглашение на дополнительный набор. Онлайн-интервью длилось около пяти минут.</p></li>
+        <li><span class="hud">13 августа</span><p>Письмо на турецком: принят. За неделю до отъезда в Москву, где уже поступил на бюджет.</p></li>
+        <li><span class="hud">Сейчас</span><p>4 курс, инженерия информационных систем, Сакарья. Теперь развиваю свои проекты и помогаю другим с подачей на программу.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Сопровождение -->
+<section class="scene ink" id="help">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="hud eyebrow">Сопровождение</p>
+    <h2>Что я делаю <span class="l">вместе с тобой</span></h2>
+    <div class="help">
+      <ol class="help-list">
+        <li><b>Разбор твоей ситуации</b><span>Подходишь ли, на какой уровень и какие направления реально целиться.</span></li>
+        <li><b>Выбор программ</b><span>Список, который сходится с твоими оценками, целями и письмом.</span></li>
+        <li><b>Мотивационное письмо</b><span>Структура, правки, проверка на согласованность с выбором программ.</span></li>
+        <li><b>Документы и система TBBS</b><span>Что загрузить, в каком виде, как не ошибиться в анкете.</span></li>
+        <li><b>Тест и интервью</b><span>Как готовиться к тесту, вопросы интервью, разбор ответов.</span></li>
+        <li><b>После принятия</b><span>Договор, виза, переезд, первые недели в Турции.</span></li>
+      </ol>
+      <aside class="price">
+        <canvas class="ht" data-objects="diploma" aria-hidden="true"></canvas>
+        <p class="hud">Стоимость</p>
+        <p class="price-sum">7 500 ₽</p>
+        <p>Информационная помощь на всех этапах — от выбора программ до переезда.</p>
+        <div class="terms">
+          <p><b>За что оплата.</b> За мою работу: подготовку, проверку, подачу и личное сопровождение на всех этапах.</p>
+          <p><b>Не гарантирую зачисление.</b> Стипендию присуждает комиссия после конкурсного отбора. Я гарантирую правильную подачу и полное раскрытие твоих сильных сторон перед комиссией. Поэтому после подачи оплата не возвращается.</p>
+          <p><b>Можно и самому.</b> Заявку на стипендию можно подать и без моего сопровождения на официальном сайте.</p>
+        </div>
+        <button class="pill" data-open-check type="button">Оставить заявку</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Вопросы -->
+<section class="scene paper" id="faq">
+  <div class="wrap narrow">
+    <p class="hud eyebrow">Вопросы</p>
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Мне 21 год. Можно на бакалавриат?</summary><p>Лимит для бакалавриата — младше 21 года. Точную формулировку проверяем в правилах текущего года. Если не проходишь по возрасту, разберём другие варианты.</p></details>
+      <details><summary>Зачем Турции вообще такая щедрая программа?</summary><p>Это вложение в связи с другими странами. Турция растит выпускников, которые знают её язык и культуру, а потом становятся специалистами, предпринимателями и дипломатами у себя дома. Такие люди укрепляют отношения между странами на годы вперёд. Похожие программы есть у многих государств, например Chevening у Великобритании и DAAD у Германии.</p></details>
+      <details><summary>Сколько программ можно выбрать?</summary><p>Несколько, в брошюрах прошлых лет — до 12. Точное число видно в системе при подаче. Важнее не количество, а логика: выбор должен сходиться с письмом и целями.</p></details>
+      <details><summary>Обучение только на турецком?</summary><p>Много программ на турецком, есть и на английском. Но год турецкого обязателен для всех без сертификата C1, даже на англоязычных программах.</p></details>
+      <details><summary>Что если я не пройду?</summary><p>Подать можно снова в следующем году. Оплата сопровождения при этом не возвращается: она за работу, а не за результат.</p></details>
+      <details><summary>Чем ты отличаешься от агентов?</summary><p>Я сам стипендиат и не гарантирую 100-процентное зачисление — потому что гарантировать никто не может. Помогаю подготовить сильную заявку и не пропустить сроки.</p></details>
+      <details><summary>Başarı Bursu — это то же самое?</summary><p>Нет. Başarı — для тех, кто уже учится в Турции за свой счёт: только выплата на год, без жилья. Основной конкурс — это Türkiye Bursları с полной стипендией.</p></details>
+      <details><summary>Можно оплатить частями?</summary><p>Напиши мне после заявки — обсудим.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Финал -->
+<section class="scene ink final">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap final-in">
+    <p class="hud">@MANCUREDU</p>
+    <h2>Ты ничего <em class="it">не теряешь</em></h2>
+    <p class="lead">Проверка займёт минуту. Ответ — от меня лично.</p>
+    <button class="pill" data-open-check type="button">Проверить, подхожу ли я</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="hud">@MANCUREDU</p>
+      <p>Сайт не является официальным ресурсом Türkiye Bursları или YTB. Официальные сайты программы — <a href="https://turkiyeburslari.gov.tr" rel="noopener">turkiyeburslari.gov.tr</a>.</p>
+    </div>
+    <nav class="foot-links" aria-label="Ссылки">
+      <a href="https://instagram.com/mancuredu" rel="noopener">Instagram</a>
+      <a href="https://t.me/mancuredu" rel="noopener">Telegram</a>
+      <a href="privacy.html">Политика обработки данных</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Проверка и заявка -->
+<div class="check" id="check" role="dialog" aria-modal="true" aria-labelledby="checkTitle" hidden>
+  <div class="check-top">
+    <span class="hud" id="checkStep">ШАГ 1 / 8</span>
+    <button class="x" type="button" data-close-check aria-label="Закрыть">×</button>
+  </div>
+  <div class="bar"><i id="checkBar"></i></div>
+  <div class="check-body" id="checkBody"></div>
+  <div class="check-nav">
+    <button class="back" type="button" id="checkBack">← Назад</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/halftone.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/app.js"></script>
+<script src="js/check.js"></script>
+</body>
+</html>
