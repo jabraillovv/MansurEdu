@@ -224,7 +224,21 @@
     if (nb) nb.addEventListener('click', function () { go(st.step + 1); });
 
     var form = document.getElementById('contactForm');
-    if (form) form.addEventListener('submit', submit);
+    if (form) {
+      form.addEventListener('submit', submit);
+      // ошибка поля пропадает, как только человек начал его исправлять
+      var fix = function (ev) {
+        var box = ev.target.closest('.field') || ev.target.closest('.consent');
+        if (!box || !box.classList.contains('bad')) return;
+        box.classList.remove('bad');
+        var m = box.querySelector('.ferr'); if (m) m.remove();
+        Array.prototype.forEach.call(box.querySelectorAll('[aria-invalid]'), function (n) { n.removeAttribute('aria-invalid'); });
+        if (ev.target.hasAttribute && ev.target.hasAttribute('aria-invalid')) ev.target.removeAttribute('aria-invalid');
+        if (!form.querySelector('.bad')) { var e = document.getElementById('fErr'); e.textContent = ''; e.classList.remove('on'); }
+      };
+      form.addEventListener('input', fix);
+      form.addEventListener('change', fix);
+    }
 
     var copy = document.getElementById('copyBtn'), tgb = document.getElementById('tgBtn');
     function copyText(cb) {
@@ -245,17 +259,43 @@
     ta.remove();
   }
 
+  function fail(input, text) {
+    var box = input.closest('.field') || input.closest('.consent');
+    box.classList.remove('bad'); void box.offsetWidth; box.classList.add('bad'); // перезапуск анимации
+    input.setAttribute('aria-invalid', 'true');
+    var p = document.createElement('p');
+    p.className = 'ferr'; p.textContent = text; p.setAttribute('role', 'alert');
+    box.appendChild(p);
+    return input;
+  }
+  function clearErrors() {
+    Array.prototype.forEach.call(document.querySelectorAll('#contactForm .ferr'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('#contactForm .bad'), function (n) { n.classList.remove('bad'); });
+    Array.prototype.forEach.call(document.querySelectorAll('#contactForm [aria-invalid]'), function (n) { n.removeAttribute('aria-invalid'); });
+  }
+
   function submit(e) {
     e.preventDefault();
     var name = document.getElementById('fName'), num = document.getElementById('fPhone'), cc = document.getElementById('fCode'),
         city = document.getElementById('fCity'), consent = document.getElementById('fConsent'), err = document.getElementById('fErr'),
         hp = document.getElementById('fSite'), btn = document.getElementById('sendBtn');
-    var full = phone(cc.value, num.value), digits = full.digits;
-    name.removeAttribute('aria-invalid'); num.removeAttribute('aria-invalid');
-    if (name.value.trim().length < 2) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Напиши имя'; name.focus(); return; }
-    if (digits.length < 6 || digits.length > 15) { num.setAttribute('aria-invalid', 'true'); err.textContent = 'Проверь номер телефона'; num.focus(); return; }
-    if (!consent.checked) { err.textContent = 'Нужно согласие на обработку данных'; consent.focus(); return; }
-    err.textContent = '';
+    var full = phone(cc.value, num.value);
+    var bad = null;
+    clearErrors();
+    if (name.value.trim().length < 2) bad = fail(name, 'Напиши, как к тебе обращаться');
+    if (!validPhone(full.text)) {
+      var m = fail(num, full.text.indexOf('+7') === 0 ? 'Для номера +7 нужно 10 цифр, например 912 345 67 89' : 'Проверь номер: похоже, цифр не хватает или их слишком много');
+      bad = bad || m;
+    }
+    if (!consent.checked) { var m2 = fail(consent, 'Поставь галочку: без согласия на обработку данных заявку не отправить'); bad = bad || m2; }
+    if (bad) {
+      err.textContent = 'Заявка не отправлена. Исправь отмеченное красным.';
+      err.classList.add('on');
+      bad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      try { bad.focus({ preventScroll: true }); } catch (e3) { bad.focus(); }
+      return;
+    }
+    err.textContent = ''; err.classList.remove('on');
     st.a.name = name.value.trim(); st.a.num = num.value.trim(); st.a.cc = cc.value; st.a.city = city.value.trim(); st.a.consent = true;
     st.a.phone = full.text;
     save();
@@ -286,6 +326,21 @@
     fetch(S.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), keepalive: true })
       .then(function () { if (!finished) { finished = true; clearTimeout(timer); cb(true); } })
       .catch(function () { if (!finished) { finished = true; clearTimeout(timer); cb(false); } });
+  }
+
+  // Допустимая длина и первая цифра национальной части по странам
+  var RULES = { '7': /^[79]\d{9}$/, '90': /^5\d{9}$/, '994': /^\d{9}$/, '998': /^\d{9}$/, '996': /^\d{9}$/,
+    '992': /^\d{9}$/, '993': /^\d{8}$/, '995': /^5\d{8}$/, '374': /^\d{8}$/, '375': /^\d{9}$/,
+    '380': /^\d{9}$/, '49': /^1\d{9,10}$/ };
+  var PREFIXES = ['380', '375', '374', '998', '996', '995', '994', '993', '992', '90', '49', '7'];
+  function validPhone(text) {
+    var d = text.replace(/\D/g, '');
+    if (/(\d)\1{7,}/.test(d)) return false; // 7777777 — выдуманный номер
+    for (var i = 0; i < PREFIXES.length; i++) {
+      var c = PREFIXES[i];
+      if (d.indexOf(c) === 0) return RULES[c].test(d.slice(c.length));
+    }
+    return d.length >= 8 && d.length <= 15; // страна не из списка: общий предел международного номера
   }
 
   // Номер пишут по-разному: пробелы, скобки, дефисы, «8» вместо «+7», код страны второй раз
