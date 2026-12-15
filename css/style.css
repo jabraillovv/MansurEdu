@@ -87,6 +87,15 @@ p { margin: 0 0 14px; }
 .stage-t, .stage-b { position: absolute; left: 20px; right: 20px; display: flex; justify-content: space-between; color: var(--mist); font-size: 11px; }
 .stage-t { top: 18px; } .stage-t span:first-child { color: var(--snow); }
 .stage-b { bottom: 18px; }
+/* 3D-предметы: светлая сцена */
+.stage .ht3d { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.stage .ht3d:active { cursor: grabbing; }
+.stage.is-3d { background: var(--paper); border-color: var(--paper); }
+.stage.is-3d .stage-t, .stage.is-3d .stage-b { color: var(--slate); pointer-events: none; }
+.stage.is-3d .stage-t span:first-child { color: var(--ink); }
+.stage.is-3d.is-dark { background: var(--ink); border-color: var(--line); }
+.stage.is-3d.is-dark .stage-t, .stage.is-3d.is-dark .stage-b { color: var(--mist); }
+.stage.is-3d.is-dark .stage-t span:first-child { color: var(--snow); }
 @media (max-width: 860px) {
   .hero { min-height: 0; }
   .hero-in { grid-template-columns: minmax(0, 1fr); }
