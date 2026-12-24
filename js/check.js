@@ -202,7 +202,8 @@
     if (f && dlg.contains(document.activeElement) || f && !dlg.hidden) f.focus({ preventScroll: true });
   }
 
-  function go(n) { st.step = n; save(); render(); }
+  function track(name) { if (window.goal) window.goal(name); }
+  function go(n) { st.step = n; save(); render(); if (n === 8) track('lead_form'); }
 
   function bind() {
     body.querySelectorAll('.opt').forEach(function (b) {
@@ -248,7 +249,9 @@
       else { fallbackCopy(txt); done(); }
     }
     if (copy) copy.addEventListener('click', function () { copyText(); });
-    if (tgb) tgb.addEventListener('click', function () { copyText(); });
+    if (tgb) tgb.addEventListener('click', function () { track('messenger'); copyText(); });
+    var wab = document.getElementById('waBtn');
+    if (wab) wab.addEventListener('click', function () { track('messenger'); });
   }
 
   function fallbackCopy(txt) {
@@ -313,6 +316,7 @@
     };
     send(payload, function (ok) {
       st.saved = ok; save();
+      if (ok) track('lead_sent');
       go(9);
       try { localStorage.removeItem(KEY); } catch (e2) {}
     });
@@ -365,6 +369,7 @@
     if (st.step === 9) st = { step: 0, a: {} };
     lastFocus = document.activeElement;
     dlg.hidden = false;
+    track('check_open');
     document.body.classList.add('locked');
     pushed = false;
     if (!fromHash) { try { history.pushState({ check: 1 }, '', '#check'); pushed = true; } catch (e) {} }

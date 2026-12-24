@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://mansuredu.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=20261224b">
+<link rel="stylesheet" href="css/style.css?v=20261224d">
 <script>
 /* интро: один раз за визит; не показываем по ссылке на раздел и при «уменьшить движение» */
 (function () {
@@ -328,11 +328,18 @@
   </div>
 </div>
 
-<script src="js/config.js?v=20261224c"></script>
+<!-- Уведомление о статистике -->
+<div class="stat-bar" id="statBar" role="region" aria-label="Статистика сайта" hidden>
+  <p>Считаю посещения через Яндекс Метрику, она использует cookie. Имя и телефон туда не попадают. <a href="privacy.html#stat">Подробнее</a></p>
+  <div><button type="button" class="pill pill-sm" id="statOk">Хорошо</button><button type="button" class="stat-off" id="statOff">Без статистики</button></div>
+</div>
+
+<script src="js/config.js?v=20261224d"></script>
+<script src="js/metrika.js?v=1"></script>
 <script src="js/halftone.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/intro.js"></script>
-<script src="js/app.js?v=20261224b"></script>
-<script src="js/check.js?v=20261224b"></script>
+<script src="js/app.js?v=20261224d"></script>
+<script src="js/check.js?v=20261224d"></script>
 </body>
 </html>

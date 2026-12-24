@@ -139,7 +139,7 @@
       snd.setAttribute('aria-label', vd.muted ? 'Включить звук' : 'Выключить звук');
     }
     function play() { vd.play().catch(function () {}); }
-    function start() { started = true; stopped = false; vd.muted = false; vd.loop = false; vd.currentTime = 0; play(); ui(); }
+    function start() { if (window.goal) goal('video_sound'); started = true; stopped = false; vd.muted = false; vd.loop = false; vd.currentTime = 0; play(); ui(); }
     btn.addEventListener('click', start);
     tap.addEventListener('click', function () {
       if (!started) return start();
@@ -153,7 +153,7 @@
     [vd, tap, btn, snd].forEach(function (n) { slot.appendChild(n); });
     ui();
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen = e.isIntersecting; if (!seen) vd.pause(); else if (!stopped) play(); });
+      es.forEach(function (e) { seen = e.isIntersecting; if (seen && window.goal) goal('video_view'); if (!seen) vd.pause(); else if (!stopped) play(); });
     }, { threshold: .4 }).observe(vd);
   })();
 
