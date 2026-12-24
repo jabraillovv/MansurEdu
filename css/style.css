@@ -390,3 +390,8 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 100; 
 .v-dim .v-snd { opacity: .65; }
 .v-dim .v-snd:focus-visible { opacity: 1; }
 @media (hover: hover) { .v-dim:hover .v-snd { opacity: 1; } }
+
+/* блок с роликом: горизонтальное видео во всю ширину над текстом */
+.split-video { grid-template-columns: minmax(0, 1fr); }
+.video-slot.has-video { aspect-ratio: 16 / 9; max-height: none; width: 100%; max-width: 920px; margin: 0 auto; }
+.has-video > .pill { min-height: 44px; font-size: 15px; bottom: 16px !important; white-space: nowrap; }

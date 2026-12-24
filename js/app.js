@@ -112,7 +112,8 @@
     slot.innerHTML = '';
     var vd = document.createElement('video');
     vd.src = S.video; if (S.videoPoster) vd.poster = S.videoPoster;
-    vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'metadata';
+    vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'none'; // грузим, только когда долистали
+    slot.classList.add('has-video'); slot.closest('.split').classList.add('split-video');
     function mk(cls, label, html) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = cls; b.innerHTML = html || '';
