@@ -15,6 +15,6 @@ window.SITE = {
   // уменьшай на 1 после каждой оплаты. При 0 сайт сам покажет полную цену.
   price: { full: 7500, promo: { sum: 5000, total: 10, left: 10 } },
   // Видео истории: путь к mp4, например 'media/story.mp4'. Пусто — показываем объект.
-  video: 'media/story-video.mp4',
+  video: 'media/story-video.mp4?v=2',
   videoPoster: 'media/story-poster.jpg'
 };
