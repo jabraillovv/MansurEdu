@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://mansuredu.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261224">
 <script>
 /* интро: один раз за визит; не показываем по ссылке на раздел и при «уменьшить движение» */
 (function () {
@@ -72,8 +72,8 @@
     <a class="logo hud" href="#top">@MANCUREDU</a>
     <nav class="nav" aria-label="Разделы">
       <a href="#covers">Что даёт</a>
-      <a href="#dates">Сроки</a>
       <a href="#story">Моя история</a>
+      <a href="#dates">Сроки</a>
       <a href="#help">Сопровождение</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -153,8 +153,30 @@
   </div>
 </section>
 
-<!-- 4. Сроки -->
-<section class="scene ink" id="dates">
+<!-- 4. Моя история -->
+<section class="scene ink" id="story">
+  <div class="wrap split split-rev">
+    <div class="video-slot" id="videoSlot">
+      <canvas class="ht" data-objects="tea" aria-hidden="true"></canvas>
+      <p class="hud">Видео скоро</p>
+    </div>
+    <div>
+      <p class="hud eyebrow">Моя история · 2022</p>
+      <h2>Я думал, это <em class="it">нереально</em></h2>
+      <ol class="story">
+        <li><span class="hud">Зима</span><p>Узнал о стипендии от одноклассников. Друг настоял: «Ты ничего не теряешь».</p></li>
+        <li><span class="hud">Последний день</span><p>Собрал документы в последний день, письмо дописал за 15 минут до закрытия. <span class="mk">Так делать не надо.</span></p></li>
+        <li><span class="hud">Май</span><p>Одноклассников позвали на интервью, меня — нет. Решил, что не прошёл, и готовился к ЕГЭ.</p></li>
+        <li><span class="hud">Июнь – июль</span><p>Приглашение на дополнительный набор. Онлайн-интервью длилось около пяти минут.</p></li>
+        <li><span class="hud">13 августа</span><p>Письмо на турецком: принят. За неделю до отъезда в Москву, где уже поступил на бюджет.</p></li>
+        <li><span class="hud">Сейчас</span><p>4 курс, инженерия информационных систем, Сакарья. Теперь развиваю свои проекты и помогаю другим с подачей на программу.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Сроки -->
+<section class="scene paper" id="dates">
   <div class="wrap">
     <p class="hud eyebrow">Календарь цикла</p>
     <h2>Подают <span class="l">один раз в год.</span> <em class="it">Окно — шесть недель</em></h2>
@@ -170,8 +192,8 @@
   </div>
 </section>
 
-<!-- 5. Кто может подать -->
-<section class="scene paper" id="who">
+<!-- 6. Кто может подать -->
+<section class="scene ink" id="who">
   <div class="wrap">
     <p class="hud eyebrow">Кто может подать</p>
     <h2>Три условия, <span class="l">которые проверяют</span> <em class="it">первыми</em></h2>
@@ -199,8 +221,8 @@
   </div>
 </section>
 
-<!-- 6. Мифы -->
-<section class="scene ink" id="myths">
+<!-- 7. Мифы -->
+<section class="scene paper" id="myths">
   <div class="wrap">
     <p class="hud eyebrow">Мифы</p>
     <h2>Что мешает <em class="it">подать</em></h2>
@@ -211,28 +233,6 @@
       <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Учиться в Турции дорого»</span><span class="m-a">Со стипендией за учёбу платить не нужно: обучение, общежитие и страховку покрывает программа, плюс ежемесячная стипендия на руки.</span></button>
       <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Нет приглашения в мае — всё»</span><span class="m-a">Не всегда. Мне приглашения в мае не пришло, а в июне–июле позвали на дополнительный набор. Следи за почтой и кабинетом TBBS.</span></button>
       <button class="myth" type="button" aria-expanded="false"><span class="m-q">«Короткое интервью — провал»</span><span class="m-a">Обычно интервью идёт 15–30 минут. Моё длилось около пяти — и меня приняли.</span></button>
-    </div>
-  </div>
-</section>
-
-<!-- 7. Моя история -->
-<section class="scene paper" id="story">
-  <div class="wrap split split-rev">
-    <div class="video-slot" id="videoSlot">
-      <canvas class="ht" data-objects="tea" aria-hidden="true"></canvas>
-      <p class="hud">Видео скоро</p>
-    </div>
-    <div>
-      <p class="hud eyebrow">Моя история · 2022</p>
-      <h2>Я думал, это <em class="it">нереально</em></h2>
-      <ol class="story">
-        <li><span class="hud">Зима</span><p>Узнал о стипендии от одноклассников. Друг настоял: «Ты ничего не теряешь».</p></li>
-        <li><span class="hud">Последний день</span><p>Собрал документы в последний день, письмо дописал за 15 минут до закрытия. <span class="mk">Так делать не надо.</span></p></li>
-        <li><span class="hud">Май</span><p>Одноклассников позвали на интервью, меня — нет. Решил, что не прошёл, и готовился к ЕГЭ.</p></li>
-        <li><span class="hud">Июнь – июль</span><p>Приглашение на дополнительный набор. Онлайн-интервью длилось около пяти минут.</p></li>
-        <li><span class="hud">13 августа</span><p>Письмо на турецком: принят. За неделю до отъезда в Москву, где уже поступил на бюджет.</p></li>
-        <li><span class="hud">Сейчас</span><p>4 курс, инженерия информационных систем, Сакарья. Теперь развиваю свои проекты и помогаю другим с подачей на программу.</p></li>
-      </ol>
     </div>
   </div>
 </section>
@@ -255,7 +255,9 @@
       <aside class="price">
         <canvas class="ht" data-objects="diploma" aria-hidden="true"></canvas>
         <p class="hud">Стоимость</p>
-        <p class="price-sum">7 500 ₽</p>
+        <p class="price-sum" id="priceSum">7 500 ₽</p>
+        <p class="promo" id="promo" hidden></p>
+        <p class="seats">Всего беру 40 человек на сезон: каждое письмо разбираю сам.</p>
         <p>Информационная помощь на всех этапах — от выбора программ до переезда.</p>
         <div class="terms">
           <p><b>За что оплата.</b> За мою работу: подготовку, проверку, подачу и личное сопровождение на всех этапах.</p>
@@ -326,11 +328,11 @@
   </div>
 </div>
 
-<script src="js/config.js"></script>
+<script src="js/config.js?v=20261224"></script>
 <script src="js/halftone.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/intro.js"></script>
-<script src="js/app.js"></script>
-<script src="js/check.js"></script>
+<script src="js/app.js?v=20261224"></script>
+<script src="js/check.js?v=20261224"></script>
 </body>
 </html>

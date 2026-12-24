@@ -344,3 +344,49 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 100; 
 .clk-m { height: 32%; } .clk-s { height: 22%; background: var(--signal); }
 #inDots { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro.dotting .in-last { visibility: hidden; }
+
+/* история поднята на третье место: фоны соседних сцен поменялись местами */
+.ink .story li { border-top-color: var(--line); }
+.ink .story .hud { color: var(--lime); }
+.ink .video-slot { box-shadow: 0 0 0 1px var(--line); }
+.paper .timeline { border-color: var(--rule); }
+.paper .timeline li::before { background: var(--paper); border-color: var(--slate); }
+.paper .timeline .hud, .paper .timeline li > span:last-child { color: var(--slate); }
+.paper .timeline li.done::before { background: var(--slate); }
+.paper .timeline li.now::before { background: var(--lime); border-color: var(--ink); }
+.paper .timeline li.now .hud { color: var(--lime-deep); }
+.paper .timeline li > .here:last-child { color: var(--ink); font-size: 11px; }
+.paper .timeline li > span:nth-child(3) { color: var(--slate); font-size: 15px; }
+.ink .levels article { background: var(--ink-2); border-color: var(--line); }
+.ink .levels dt, .ink .levels p { color: var(--mist); }
+.paper .myth { background: var(--card); border-color: var(--rule); }
+.paper .myth:hover { border-color: var(--ink); }
+.paper .m-q::after { color: var(--lime-deep); }
+.paper .m-a { color: var(--slate); }
+.paper .myth[aria-expanded="true"] { border-color: var(--lime-deep); }
+.paper .myth[aria-expanded="true"] .m-q { color: var(--slate); }
+.paper .myth[aria-expanded="true"] .m-a { color: var(--ink); }
+
+/* цена для первых клиентов */
+.seats { font-size: 15px; color: var(--mist); }
+.price-sum s { display: inline-block; margin-left: 10px; font-size: .42em; font-weight: 700; color: var(--mist); text-shadow: none; text-decoration-color: var(--signal); text-decoration-thickness: 2px; white-space: nowrap; }
+.promo { margin: 0 0 16px; font-weight: 600; color: var(--snow); }
+.promo b { color: var(--lime); white-space: nowrap; }
+@media (max-width: 560px) { .price-sum s { display: block; margin: 8px 0 0; } .price .ht { width: 110px; height: 124px; right: -26px; top: -34px; } }
+
+/* управление видео: нажатие — пауза, значок в углу — звук */
+.v-tap { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; display: grid; place-items: center; }
+.v-tap:focus-visible { outline-offset: -4px; border-radius: 24px; }
+.v-play { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--lime); color: var(--ink); opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s var(--ease-out); }
+.v-play svg { width: 32px; height: 32px; }
+.v-stopped .v-play { opacity: 1; transform: none; }
+.v-snd { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: rgba(14, 20, 31, .7); color: var(--snow); display: grid; place-items: center; }
+.v-snd svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.v-snd svg path:first-child { stroke: none; }
+.v-snd .off, .v-muted .v-snd .on { display: none; }
+.v-muted .v-snd .off { display: inline; }
+.video-slot [hidden] { display: none; }
+.v-snd { transition: opacity .4s; }
+.v-dim .v-snd { opacity: .65; }
+.v-dim .v-snd:focus-visible { opacity: 1; }
+@media (hover: hover) { .v-dim:hover .v-snd { opacity: 1; } }

@@ -89,6 +89,22 @@
     });
   });
 
+  // ---- цена для первых клиентов
+  (function () {
+    var el = document.getElementById('priceSum'), note = document.getElementById('promo'), p = S.price;
+    if (!el || !note || !p) return;
+    el.textContent = fmt(p.full) + ' ₽';
+    var a = p.promo;
+    if (!a || !(a.left > 0)) return;
+    var old = document.createElement('s');
+    old.textContent = fmt(p.full) + ' ₽';
+    old.setAttribute('aria-label', 'обычная цена ' + fmt(p.full) + ' ₽');
+    el.textContent = fmt(a.sum) + ' ₽ ';
+    el.appendChild(old);
+    note.innerHTML = 'Цена для первых ' + a.total + ' клиентов. <b>Осталось ' + a.left + ' из ' + a.total + '</b>';
+    note.hidden = false;
+  })();
+
   // ---- видео истории (когда появится файл)
   (function () {
     if (!S.video) return;
@@ -97,12 +113,47 @@
     var vd = document.createElement('video');
     vd.src = S.video; if (S.videoPoster) vd.poster = S.videoPoster;
     vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'metadata';
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'pill pill-o'; btn.textContent = 'Смотреть со звуком';
+    function mk(cls, label, html) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = cls; b.innerHTML = html || '';
+      if (label) b.setAttribute('aria-label', label);
+      return b;
+    }
+    var svg = '<svg viewBox="0 0 24 24" aria-hidden="true">';
+    var tap = mk('v-tap', 'Смотреть со звуком', '<span class="v-play">' + svg + '<path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>');
+    var btn = mk('pill pill-o', '', 'Смотреть со звуком');
+    var snd = mk('v-snd', '', svg + '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>');
     btn.style.cssText = 'position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(14,20,31,.7)';
-    btn.addEventListener('click', function () { vd.muted = false; vd.currentTime = 0; vd.play(); btn.remove(); });
-    slot.appendChild(vd); slot.appendChild(btn);
-    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vd.play().catch(function () {}); else vd.pause(); }); }, { threshold: .4 }).observe(vd);
+    var started = false, stopped = false, seen = false; // started: смотрит со звуком; stopped: пауза нажата вручную
+    var dimT;
+    function ui() {
+      // значок звука бледнеет через 3 с, если видео идёт со звуком; на паузе и без звука виден полностью
+      clearTimeout(dimT); slot.classList.remove('v-dim');
+      if (started && !stopped && !vd.muted) dimT = setTimeout(function () { slot.classList.add('v-dim'); }, 3000);
+      slot.classList.toggle('v-started', started);
+      slot.classList.toggle('v-stopped', stopped);
+      slot.classList.toggle('v-muted', vd.muted);
+      btn.hidden = started; snd.hidden = !started;
+      tap.setAttribute('aria-label', !started ? 'Смотреть со звуком' : stopped ? 'Продолжить видео' : 'Поставить видео на паузу');
+      snd.setAttribute('aria-label', vd.muted ? 'Включить звук' : 'Выключить звук');
+    }
+    function play() { vd.play().catch(function () {}); }
+    function start() { started = true; stopped = false; vd.muted = false; vd.loop = false; vd.currentTime = 0; play(); ui(); }
+    btn.addEventListener('click', start);
+    tap.addEventListener('click', function () {
+      if (!started) return start();
+      stopped = !stopped;
+      if (stopped) vd.pause(); else play();
+      ui();
+    });
+    snd.addEventListener('click', function () { vd.muted = !vd.muted; ui(); });
+    // досмотрел до конца — снова тихий показ по кругу
+    vd.addEventListener('ended', function () { started = stopped = false; vd.muted = true; vd.loop = true; vd.currentTime = 0; if (seen) play(); ui(); });
+    [vd, tap, btn, snd].forEach(function (n) { slot.appendChild(n); });
+    ui();
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen = e.isIntersecting; if (!seen) vd.pause(); else if (!stopped) play(); });
+    }, { threshold: .4 }).observe(vd);
   })();
 
   // ---- счётчики цифр
