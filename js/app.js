@@ -89,12 +89,22 @@
     });
   });
 
-  // ---- цена для первых клиентов
+  // ---- цена: полное сопровождение, цены агентств по частям, скидка для первых
   (function () {
     var el = document.getElementById('priceSum'), note = document.getElementById('promo'), p = S.price;
     if (!el || !note || !p) return;
     el.textContent = fmt(p.full) + ' ₽';
-    var a = p.promo;
+    var a = p.promo, parts = p.parts || [], box = document.getElementById('parts');
+    var total = parts.reduce(function (n, x) { return n + x[1]; }, 0);
+    if (box && parts.length) {
+      var list = box.querySelector('ul');
+      parts.concat([['Всё вместе у других агентств', total, 'sum'], ['Полное сопровождение со мной', a && a.left > 0 ? a.sum : p.full, 'all']]).forEach(function (x) {
+        var li = document.createElement('li'), n = document.createElement('span'), c = document.createElement('b');
+        n.textContent = x[0]; c.textContent = (x[2] === 'all' ? '' : 'от ') + fmt(x[1]) + ' ₽'; if (x[2]) li.className = x[2];
+        li.appendChild(n); li.appendChild(c); list.appendChild(li);
+      });
+      box.hidden = false;
+    }
     if (!a || !(a.left > 0)) return;
     var old = document.createElement('s');
     old.textContent = fmt(p.full) + ' ₽';
