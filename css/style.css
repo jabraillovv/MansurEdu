@@ -397,10 +397,11 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 100; 
 .has-video > .pill { min-height: 44px; font-size: 15px; bottom: 16px !important; white-space: nowrap; }
 
 /* уведомление о статистике */
-.stat-bar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; max-width: 720px; margin: 0 auto; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px; background: var(--ink-2); border: 1px solid var(--line); color: var(--snow); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
+.stat-bar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; width: fit-content; margin: 0 auto; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px; background: var(--ink-2); border: 1px solid var(--line); color: var(--snow); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 .stat-bar[hidden] { display: none; }
 .stat-bar p { margin: 0; font-size: 14px; line-height: 1.4; }
 .stat-bar > div { display: flex; gap: 8px; flex: none; align-items: center; }
 .stat-off { background: none; border: 0; min-height: 44px; padding: 0 10px; font-size: 14px; color: var(--mist); }
 .stat-off:hover { color: var(--snow); }
-@media (max-width: 620px) { .stat-bar { flex-direction: column; align-items: stretch; } }
+@media (max-width: 620px) { .stat-bar { width: auto; gap: 10px; padding: 10px 8px 10px 16px; } .stat-bar p { font-size: 13px; } .stat-bar > div { gap: 0; } .stat-off { padding: 0 8px; } }
+@media (max-width: 350px) { .stat-bar { flex-direction: column; gap: 6px; } }
