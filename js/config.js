@@ -18,5 +18,7 @@ window.SITE = {
   metrika: 115562231,
   // Видео истории: путь к mp4, например 'media/story.mp4'. Пусто — показываем объект.
   video: 'media/story-video.mp4?v=2',
+  // Лёгкий беззвучный отрывок: крутится до нажатия. Полный ролик грузится только после «Смотреть со звуком».
+  videoPreview: 'media/story-preview.mp4?v=1',
   videoPoster: 'media/story-poster.jpg'
 };

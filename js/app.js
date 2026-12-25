@@ -110,9 +110,16 @@
     if (!S.video) return;
     var slot = document.getElementById('videoSlot');
     slot.innerHTML = '';
-    var vd = document.createElement('video');
-    vd.src = S.video; if (S.videoPoster) vd.poster = S.videoPoster;
-    vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = 'none'; // грузим, только когда долистали
+    function mkVideo(src) {
+      var v = document.createElement('video');
+      v.src = src; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none';
+      return v;
+    }
+    // vd — полный ролик, грузится только по нажатию; pv — лёгкий отрывок без звука поверх него, грузится, когда долистали
+    var vd = mkVideo(S.video), pv = mkVideo(S.videoPreview || S.video);
+    if (S.videoPoster) pv.poster = S.videoPoster;
+    vd.loop = true; // конец ролика склеен с началом: повтор идёт со звуком
+    pv.muted = true; pv.loop = true; pv.className = 'v-prev';
     slot.classList.add('has-video'); slot.closest('.split').classList.add('split-video');
     function mk(cls, label, html) {
       var b = document.createElement('button');
@@ -125,7 +132,7 @@
     var btn = mk('pill pill-o', '', 'Смотреть со звуком');
     var snd = mk('v-snd', '', svg + '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>');
     btn.style.cssText = 'position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(14,20,31,.7)';
-    var started = false, stopped = false, seen = false; // started: смотрит со звуком; stopped: пауза нажата вручную
+    var started = false, stopped = false, seen = false, wait = false; // started: смотрит со звуком; stopped: пауза нажата вручную; wait: полный ролик ещё грузится
     var dimT;
     function ui() {
       // значок звука бледнеет через 3 с, если видео идёт со звуком; на паузе и без звука виден полностью
@@ -134,27 +141,37 @@
       slot.classList.toggle('v-started', started);
       slot.classList.toggle('v-stopped', stopped);
       slot.classList.toggle('v-muted', vd.muted);
-      btn.hidden = started; snd.hidden = !started;
+      btn.textContent = wait ? 'Загружаю…' : 'Смотреть со звуком';
+      btn.hidden = started && !wait; snd.hidden = !started || wait; pv.hidden = started && !wait;
       tap.setAttribute('aria-label', !started ? 'Смотреть со звуком' : stopped ? 'Продолжить видео' : 'Поставить видео на паузу');
       snd.setAttribute('aria-label', vd.muted ? 'Включить звук' : 'Выключить звук');
     }
-    function play() { vd.play().catch(function () {}); }
-    function start() { if (window.goal) goal('video_sound'); started = true; stopped = false; vd.muted = false; vd.loop = false; vd.currentTime = 0; play(); ui(); }
+    function play() { (started ? vd : pv).play().catch(function () {}); }
+    function start() {
+      if (started) return;
+      if (window.goal) goal('video_sound');
+      started = wait = true; stopped = false; vd.muted = false;
+      if (vd.error) vd.load(); else if (vd.currentTime) vd.currentTime = 0;
+      play(); ui();
+    }
+    function preview() { started = stopped = wait = false; vd.pause(); pv.currentTime = 0; if (seen) play(); ui(); }
+    // отрывок уходит, только когда полный ролик реально пошёл: без чёрного кадра
+    vd.addEventListener('playing', function () { if (wait) { wait = false; pv.pause(); ui(); } });
+    vd.addEventListener('error', function () { if (started) preview(); });
     btn.addEventListener('click', start);
     tap.addEventListener('click', function () {
       if (!started) return start();
+      if (wait) return;
       stopped = !stopped;
       if (stopped) vd.pause(); else play();
       ui();
     });
     snd.addEventListener('click', function () { vd.muted = !vd.muted; ui(); });
-    // досмотрел до конца — снова тихий показ по кругу
-    vd.addEventListener('ended', function () { started = stopped = false; vd.muted = true; vd.loop = true; vd.currentTime = 0; if (seen) play(); ui(); });
-    [vd, tap, btn, snd].forEach(function (n) { slot.appendChild(n); });
+    [vd, pv, tap, btn, snd].forEach(function (n) { slot.appendChild(n); });
     ui();
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen = e.isIntersecting; if (seen && window.goal) goal('video_view'); if (!seen) vd.pause(); else if (!stopped) play(); });
-    }, { threshold: .4 }).observe(vd);
+      es.forEach(function (e) { seen = e.isIntersecting; if (seen && window.goal) goal('video_view'); if (!seen) { vd.pause(); pv.pause(); } else if (!stopped) play(); });
+    }, { threshold: .4 }).observe(slot);
   })();
 
   // ---- счётчики цифр

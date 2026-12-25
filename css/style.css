@@ -386,6 +386,7 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 100; 
 .v-snd .off, .v-muted .v-snd .on { display: none; }
 .v-muted .v-snd .off { display: inline; }
 .video-slot [hidden] { display: none; }
+.video-slot .v-prev { position: absolute; inset: 0; }
 .v-snd { transition: opacity .4s; }
 .v-dim .v-snd { opacity: .65; }
 .v-dim .v-snd:focus-visible { opacity: 1; }
